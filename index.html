@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Audit System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="login-container">
+        <div class="login-card">
+
+            <div class="logo">🛡️</div>
+
+            <h1>SMART AUDIT</h1>
+            <p class="subtitle">Anti-Fixer & Accountability System</p>
+
+            <div class="divider"></div>
+
+            <h2 id="formTitle">Welcome Back</h2>
+            <p class="description" id="formDescription">
+                Sign in to access the secure system.
+            </p>
+
+            <form id="loginForm">
+
+                <label for="username">Username</label>
+                <input type="text" id="username"
+                    placeholder="Enter your username" required>
+
+                <label for="password">Password</label>
+                <input type="password" id="password"
+                    placeholder="Enter your password" required>
+
+                <div id="registerFields" hidden>
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword"
+                        placeholder="Confirm your password">
+                </div>
+
+                <button type="submit" id="submitButton">
+                    SIGN IN
+                </button>
+
+                <p id="message"></p>
+            </form>
+
+            <p id="switchForm">
+                Don't have an account?
+                <a href="#" id="registerLink">Register</a>
+            </p>
+
+            <p class="security">
+                🔒 Authorized Personnel Only
+            </p>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
