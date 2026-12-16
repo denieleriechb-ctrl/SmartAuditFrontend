@@ -1,1 +1,191 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audit Logs - Smart Audit</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background: #f3f6fa;
+            color: #202b3c;
+        }
+
+        header {
+            background: #142b49;
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 25px auto;
+        }
+
+        .section {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            overflow-x: auto;
+        }
+
+        button {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 6px;
+            background: #176b87;
+            color: white;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            min-width: 600px;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #eaf2f8;
+        }
+
+        #message {
+            margin-top: 15px;
+            color: #64748b;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>🛡️ SMART AUDIT</h2>
+    <h3>Audit Logs</h3>
+</header>
+
+<div class="container">
+    <div class="section">
+
+        <button onclick="loadLogs()">Refresh Logs</button>
+        <button onclick="goBack()">Back to Dashboard</button>
+
+        <p id="message">Loading audit logs...</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Username</th>
+                    <th>Action</th>
+                    <th>Details</th>
+                </tr>
+            </thead>
+
+            <tbody id="logsTable"></tbody>
+        </table>
+
+    </div>
+</div>
+
+<script>
+const API_URL =
+"https://super-duper-barnacle-vp7qpv4vrqq92wp4q-8080.app.github.dev";
+
+async function checkAdmin() {
+    try {
+        const response = await fetch(API_URL + "/api/auth/me", {
+            credentials: "include"
+        });
+
+        if (!response.ok) {
+            window.location.replace("index.html");
+            return false;
+        }
+
+        return true;
+
+    } catch (error) {
+        document.getElementById("message").textContent =
+            "Cannot connect to server.";
+        return false;
+    }
+}
+
+async function loadLogs() {
+    const allowed = await checkAdmin();
+
+    if (!allowed) return;
+
+    const message = document.getElementById("message");
+    const table = document.getElementById("logsTable");
+
+    message.textContent = "Loading audit logs...";
+    table.innerHTML = "";
+
+    try {
+        const response = await fetch(API_URL + "/api/audit-logs", {
+            credentials: "include"
+        });
+
+        if (response.status === 401 || response.status === 403) {
+            message.textContent = "ADMIN access required.";
+            return;
+        }
+
+        if (!response.ok) {
+            throw new Error("Failed to load logs.");
+        }
+
+        const logs = await response.json();
+
+        if (logs.length === 0) {
+            message.textContent = "No audit logs found.";
+            return;
+        }
+
+        logs.forEach(log => {
+            const row = document.createElement("tr");
+
+            [log.id, log.username, log.action, log.details]
+                .forEach(value => {
+                    const cell = document.createElement("td");
+                    cell.textContent = value ?? "";
+                    row.appendChild(cell);
+                });
+
+            table.appendChild(row);
+        });
+
+        message.textContent = "Total audit logs: " + logs.length;
+
+    } catch (error) {
+        message.textContent =
+            "Unable to load audit logs. Check backend connection.";
+    }
+}
+
+function goBack() {
+    window.location.href = "dashboard.html";
+}
+
+loadLogs();
+</script>
+
+</body>
+</html>
