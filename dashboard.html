@@ -36,6 +36,7 @@
             border: none;
             padding: 10px 18px;
             border-radius: 6px;
+            cursor: pointer;
         }
 
         .container {
@@ -93,6 +94,12 @@
             border-radius: 8px;
             font-weight: bold;
             text-align: center;
+            transition: 0.2s;
+        }
+
+        .menu a:hover {
+            background: #d3e5f3;
+            transform: translateY(-2px);
         }
 
         footer {
@@ -142,10 +149,11 @@
 
     <div class="section">
         <h3>System Modules</h3>
+
         <div class="menu">
-            <a href="#">📋 Audit Logs</a>
-            <a href="#">🚩 Issue Reports</a>
-            <a href="#">👥 User Management</a>
+            <a href="audit-logs.html">📋 Audit Logs</a>
+            <a href="issue-reports.html">🚩 Issue Reports</a>
+            <a href="user-management.html">👥 User Management</a>
         </div>
     </div>
 
